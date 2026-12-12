@@ -21,22 +21,14 @@ Interactive mode lists filesystems and previews the selected directory. Group de
 ## Architecture & workflow
 
 ```mermaid
-flowchart TD
-    A[User: interactive mode or CLI arguments] --> B[Bash launcher]
-    B --> C[Best-effort nice and ionice]
-    C --> D[Python analysis engine]
-    D --> E[Filesystem discovery and path selection]
-    E --> F[Metadata-only directory scan]
-    F --> G[Skip symlinks and other devices by default]
-    G --> H[Deduplicate hard links]
-    H --> I[Infer month from path or mtime]
-    I --> J[Group by source and month]
-    J --> K[Allocated and logical bytes]
-    K --> L[Source ranking and monthly totals]
-    L --> M[Terminal summary]
-    L --> N[TXT report]
-    L --> O[CSV report]
-    L --> P[JSON report]
+flowchart LR
+    A["CLI / Interactive"] --> B["Discovery &<br/>Low-priority launch"] --> C["Metadata scan &<br/>Deduplication"] --> D["Storage analytics<br/>Source / Month"] --> E["Reports<br/>TXT · CSV · JSON"]
+    classDef input fill:#1e3a5f,stroke:#60a5fa,color:#fff;
+    classDef engine fill:#134e4a,stroke:#2dd4bf,color:#fff;
+    classDef output fill:#433878,stroke:#a78bfa,color:#fff;
+    class A,B input;
+    class C,D engine;
+    class E output;
 ```
 
 | Layer | Responsibility |
