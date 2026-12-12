@@ -49,3 +49,9 @@ Exit codes: 0 complete, 1 operational error, 2 partial scan or invalid arguments
 
 ## Status
 Version 1.0.0. Production validation pending. No license selected yet.
+
+## Terminal preview
+
+![Illustrative terminal output](docs/terminal-preview.svg)
+
+*Illustrative output using synthetic data; not a captured execution. Some lines are abbreviated for readability.*
