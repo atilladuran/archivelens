@@ -1,0 +1,25 @@
+ArchiveLens v1.0.0 | Metadata-only scan | /mnt/archive
+============================================================================
+ ARCHIVELENS | STORAGE ANALYSIS REPORT
+============================================================================
+Path: /mnt/archive
+Allocated: 0.000 GiB | Logical: 0.001 GiB
+Filesystem capacity: 31.451 GiB | Available: 29.830 GiB
+Elapsed: 0.0s | Counters: {'files': 2, 'errors': 0, 'skipped': 0, 'hardlinks': 1, 'mtime': 0}
+
+SOURCE RANKING (allocated GiB / files / share)
+'firewall': 0.000 | 1 | 100.00%
+'linux': 0.000 | 1 | 0.00%
+
+MONTHLY TOTALS (allocated GiB)
+2026-11: 0.000
+2026-12: 0.000
+
+SOURCE / MONTH (allocated GiB)
+'firewall' / 2026-11: 0.000
+'linux' / 2026-12: 0.000
+
+Dates are inferred from paths, then local mtime. Directory metadata excluded.
+Hard links counted once; shared extents may be counted more than once.
+
+[OK] Reports: /tmp/archivelens-example
