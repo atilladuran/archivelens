@@ -1,5 +1,7 @@
 # Changelog
 
+**English** | [Türkçe](CHANGELOG.tr.md)
+
 ## 1.1.0
 - Bound scan duration, entry rate, entry count and memory.
 - Prevent overlapping scans per user.
