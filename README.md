@@ -1,5 +1,7 @@
 # ArchiveLens
 
+**English** | [Türkçe](README.tr.md)
+
 Vendor-neutral Linux archive and disk usage analyzer. Designed for log archives and storage diagnostics without reading file contents.
 
 ## Requirements
