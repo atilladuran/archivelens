@@ -57,9 +57,13 @@ def scan(root, depth, cross, max_duration=300, max_rate=500, max_entries=250000)
     links = set()
     stack = [(root, ())]
     start = last = time.monotonic()
+    next_entry = start
     def result():
         return rows, dict(stats), round(time.monotonic()-start, 2)
     while stack:
+        if time.monotonic()-start >= max_duration:
+            stats['limited'] = 1
+            return result()
         path, parts = stack.pop()
         try:
             with os.scandir(path) as entries:
@@ -68,12 +72,13 @@ def scan(root, depth, cross, max_duration=300, max_rate=500, max_entries=250000)
                     if now-start >= max_duration or stats['entries'] >= max_entries:
                         stats['limited'] = 1
                         return result()
-                    delay = stats['entries']/max_rate - (now-start)
+                    delay = next_entry - now
                     if delay > 0:
                         time.sleep(min(delay, max(0, max_duration-(now-start))))
                     if time.monotonic()-start >= max_duration:
                         stats['limited'] = 1
                         return result()
+                    next_entry = time.monotonic() + 1/max_rate
                     stats['entries'] += 1
                     try:
                         s = entry.stat(follow_symlinks=False)
@@ -178,7 +183,15 @@ def main():
     report = '\n'.join(lines)+'\n'
     print(report)
     if a.output_dir:
-        out = Path(tempfile.mkdtemp(prefix='archivelens-', dir=a.output_dir))
+        # Fixed number of exports; never delete existing user files.
+        out = a.output_dir / f'archivelens-reports-{os.getuid()}'
+        out.mkdir(mode=0o700, exist_ok=True)
+        info = out.lstat()
+        if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+            raise OSError('Unsafe report directory')
+        if sum(1 for _ in out.iterdir()) >= 10:
+            raise OSError('Report limit reached; move existing reports before exporting')
+        out = Path(tempfile.mkdtemp(prefix='scan-', dir=out))
         (out/'report.txt').write_text(report, encoding='utf-8')
         (out/'report.json').write_text(json.dumps(dict(path=str(root), elapsed_seconds=elapsed, counters=stats, filesystem=dict(total=disk.total, used=disk.used, free=disk.free), records=records), indent=2), encoding='utf-8')
         with (out/'report.csv').open('w', newline='', encoding='utf-8') as f:
